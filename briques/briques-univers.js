@@ -27,3 +27,10 @@ var x=null;d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{
 d.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x=null});
 show(0)})})();
 /* fin:pied-diapo */
+/* --- Tour 2 : mot-defile (le mot est dupliqué pour une boucle sans saut ; le compteur « en ligne » bouge un peu) --- */
+/* brique:mot-defile */
+(function(){document.querySelectorAll('.bu-defile').forEach(function(d){
+var p=d.querySelector('.bu-piste');if(p&&!p.hasAttribute('data-x')){p.setAttribute('data-x','1');p.setAttribute('aria-hidden','true');p.innerHTML+=p.innerHTML}
+var n=d.querySelector('.bu-en-ligne b');if(n&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+setInterval(function(){var v=(+n.textContent||2)+(Math.random()<.5?-1:1);n.textContent=Math.max(1,Math.min(9,v))},4000)}})})();
+/* fin:mot-defile */
